@@ -1,5 +1,8 @@
 {
  "tasks": {
+  "deployment": {
+   "dependsOn": []
+  },
   "build": {
    "tags": [
     "ci"
