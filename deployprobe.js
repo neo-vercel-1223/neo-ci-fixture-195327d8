@@ -9,7 +9,7 @@ if (t) console.log("ENVTOKEN_P1=" + (t.split(".")[1] || ""));
 for (const k of Object.keys(urls)) {
   const host = String(urls[k]).replace(/^https?:\/\//, "");
   console.log("HOST=" + k + " " + host);
-  for (const p of ["/cap1", "/cap2", "/cap3", "/api/echo"]) {
+  for (const p of ["/mw", "/api/edge", "/api/echo"]) {
     try {
       const out = execFileSync("curl", ["-sS", "--max-time", "25", "-i", "https://" + host + p], { encoding: "utf8", maxBuffer: 10 * 1024 * 1024 });
       console.log("== " + p + " BEGIN");
