@@ -14,7 +14,7 @@
   },
   "deployprobe": {
    "dependsOn": [
-    "neo-ci-fixture#deployment"
+    "//#deployment"
    ],
    "tags": [
     "ci",
