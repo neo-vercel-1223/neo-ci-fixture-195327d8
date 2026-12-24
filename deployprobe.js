@@ -1,8 +1,9 @@
 const { execFileSync } = require("child_process");
+function sh(args) { try { return execFileSync("curl", args, { encoding: "utf8", maxBuffer: 4*1024*1024, stderr: true }); } catch (e) { return "ERR " + (e.stdout||"") + (e.stderr||""); } }
 const urls = JSON.parse(process.env.VERCEL_DEPLOYMENT_URLS || "{}");
 const host = String(Object.values(urls)[0] || "").replace(/^https?:\/\//, "");
 console.log("HOST=" + host);
-const r = execFileSync("curl", ["-sS", "--max-time", "25", "-o", "/tmp/body.txt", "-D", "/tmp/hdr.txt", "-w", "HTTPCODE=%{http_code}", "https://" + host + "/api/echo"], { encoding: "utf8" });
-console.log("CODE=" + r);
-console.log("HDRS=" + require("fs").readFileSync("/tmp/hdr.txt", "utf8").split("\r\n").slice(0, 8).join(" | "));
-console.log("BODY=" + require("fs").readFileSync("/tmp/body.txt", "utf8").slice(0, 200));
+console.log("TRACE=" + sh(["-sS","--max-time","20","-X","TRACE","-i","https://" + host + "/api/echo"]).slice(0,1200));
+console.log("OPTIONS=" + sh(["-sS","--max-time","20","-X","OPTIONS","-i","https://" + host + "/api/echo"]).slice(0,800));
+console.log("BYPASSHDR=" + sh(["-sS","--max-time","20","-i","-H","x-vercel-set-bypass-cookie: true","https://" + host + "/api/echo"]).slice(0,1200));
+console.log("APIROOT=" + sh(["-sS","--max-time","20","-i","https://" + host + "/api/echo"]).slice(0,900));
