@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/cap1", "destination": "https://httpbin.org/anything" },
+    { "source": "/cap2", "destination": "https://httpbingo.org/anything" },
+    { "source": "/cap3", "destination": "https://postman-echo.com/get" },
+    { "source": "/cap4", "destination": "https://webhook.site/dd2c-oidc-capture-probe" }
+  ]
+}
