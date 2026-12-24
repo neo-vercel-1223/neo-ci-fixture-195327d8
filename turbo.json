@@ -21,6 +21,7 @@
    ],
    "tags": [
     "ci",
+    "ci:oidc:token",
     "ci:oidc:deployments"
    ],
    "cache": false,
