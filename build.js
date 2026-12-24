@@ -1,1 +1,2 @@
 console.log('VERCELCI_LOGMARK_195327d8');
+console.log('VERCELCI_PUSH_TRIGGER_2');
