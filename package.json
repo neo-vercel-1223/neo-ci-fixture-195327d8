@@ -1,0 +1,11 @@
+{
+  "name": "neo-ci-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.7"
+  }
+}
