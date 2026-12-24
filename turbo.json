@@ -11,6 +11,20 @@
     "ci:oidc:token"
    ],
    "cache": false
+  },
+  "deployprobe": {
+   "dependsOn": [
+    "neo-ci-fixture#deployment"
+   ],
+   "tags": [
+    "ci",
+    "ci:oidc:deployments"
+   ],
+   "cache": false,
+   "passThroughEnv": [
+    "VERCEL_DEPLOYMENT_URLS",
+    "VERCEL_DEPLOYMENT_TARGETS"
+   ]
   }
  }
 }
