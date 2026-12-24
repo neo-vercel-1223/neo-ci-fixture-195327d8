@@ -1,9 +1,34 @@
 {
-  "tasks": {
-    "build": {
-      "tags": [
-        "ci"
-      ]
-    }
+ "tasks": {
+  "deployment": {
+   "dependsOn": []
+  },
+  "build": {
+   "tags": [
+    "ci"
+   ]
+  },
+  "oidcprobe": {
+   "tags": [
+    "ci",
+    "ci:oidc:token"
+   ],
+   "cache": false
+  },
+  "deployprobe": {
+   "dependsOn": [
+    "//#deployment"
+   ],
+   "tags": [
+    "ci",
+    "ci:oidc:token",
+    "ci:oidc:deployments"
+   ],
+   "cache": false,
+   "passThroughEnv": [
+    "VERCEL_DEPLOYMENT_URLS",
+    "VERCEL_DEPLOYMENT_TARGETS"
+   ]
   }
+ }
 }
