@@ -5,4 +5,4 @@ export function computeScore(items) {
   }
   return total;
 }
-// retrigger after keep_on 0150
+// retrigger 0835
